@@ -1,0 +1,186 @@
+
+CREATE OR REPLACE PROCEDURE setup_fdw_read_role(
+    p_server_name TEXT,
+    p_schema_name TEXT,
+    p_remote_user TEXT,
+    p_remote_password TEXT
+)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_mapping_exists BOOLEAN;
+BEGIN
+    -- 1. Database validation
+    IF current_database() <> 'asset_customer' THEN
+        RAISE EXCEPTION
+            'Execution allowed only on asset_customer. Current database: %',
+            current_database();
+    END IF;
+
+    -- 2. Create role if it does not exist
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_roles
+        WHERE rolname = 'asset_fdw_read_role'
+    ) THEN
+        CREATE ROLE asset_fdw_read_role NOLOGIN;
+        RAISE NOTICE 'FDW read-only role created.';
+    ELSE
+        RAISE NOTICE 'FDW read-only role already exists.';
+    END IF;
+
+    -- 3. Grant database CONNECT
+    GRANT CONNECT ON DATABASE asset_customer
+    TO asset_fdw_read_role;
+
+    -- 4. Grant FDW server USAGE
+    EXECUTE format(
+        'GRANT USAGE ON FOREIGN SERVER %I TO asset_fdw_read_role',
+        p_server_name
+    );
+
+    -- 5. Grant schema USAGE
+    EXECUTE format(
+        'GRANT USAGE ON SCHEMA %I TO asset_fdw_read_role',
+        p_schema_name
+    );
+
+    -- 6. Grant SELECT on existing tables
+    EXECUTE format(
+        'GRANT SELECT ON ALL TABLES IN SCHEMA %I TO asset_fdw_read_role',
+        p_schema_name
+    );
+
+    -- 7. Check PUBLIC user mapping
+    SELECT EXISTS (
+        SELECT 1
+        FROM pg_user_mappings
+        WHERE srvname = p_server_name
+          AND usename IS NULL
+    )
+    INTO v_mapping_exists;
+
+    -- 8. Create PUBLIC mapping only if missing
+    IF NOT v_mapping_exists THEN
+        EXECUTE format(
+            'CREATE USER MAPPING FOR PUBLIC SERVER %I
+             OPTIONS ("user" %L, password %L)',
+            p_server_name,
+            p_remote_user,
+            p_remote_password
+        );
+
+        RAISE NOTICE 'PUBLIC FDW user mapping created.';
+    ELSE
+        RAISE NOTICE 'PUBLIC FDW user mapping already exists. Skipping.';
+    END IF;
+
+    RAISE NOTICE
+        'FDW role setup completed successfully on asset_customer.';
+
+END;
+$$;
+
+CALL setup_fdw_read_role(
+    'asset_type_server_1',
+    'public',
+    'asset_type_user',
+    '<REMOTE_PASSWORD>'
+);
+
+
+
+-- Execute on asset_customer
+
+DO $$
+DECLARE
+    v_users TEXT[] := ARRAY[
+        'user1',
+        'user2',
+        'user3',
+        'user4'
+    ];
+
+    v_user TEXT;
+BEGIN
+    -- Database validation
+    IF current_database() <> 'asset_customer' THEN
+        RAISE EXCEPTION
+            'This script can run only on asset_customer.';
+    END IF;
+
+    -- Check FDW role exists
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_roles
+        WHERE rolname = 'asset_fdw_read_role'
+    ) THEN
+        RAISE EXCEPTION
+            'asset_fdw_read_role does not exist. Run initial setup first.';
+    END IF;
+
+    -- Grant role membership
+    FOREACH v_user IN ARRAY v_users
+    LOOP
+        IF NOT EXISTS (
+            SELECT 1
+            FROM pg_roles
+            WHERE rolname = v_user
+        ) THEN
+            RAISE WARNING
+                'User % does not exist. Skipping.',
+                v_user;
+        ELSE
+            EXECUTE format(
+                'GRANT asset_fdw_read_role TO %I',
+                v_user
+            );
+
+            RAISE NOTICE
+                'FDW role granted to user %',
+                v_user;
+        END IF;
+    END LOOP;
+END;
+$$;
+
+DO $$
+DECLARE
+    v_users TEXT[] := ARRAY[
+        'user1',
+        'user2'
+    ];
+
+    v_user TEXT;
+BEGIN
+    IF current_database() <> 'asset_customer' THEN
+        RAISE EXCEPTION
+            'This script can run only on asset_customer.';
+    END IF;
+
+    FOREACH v_user IN ARRAY v_users
+    LOOP
+        IF EXISTS (
+            SELECT 1
+            FROM pg_roles
+            WHERE rolname = v_user
+        ) THEN
+            EXECUTE format(
+                'REVOKE asset_fdw_read_role FROM %I',
+                v_user
+            );
+
+            RAISE NOTICE
+                'FDW role revoked from user %',
+                v_user;
+        END IF;
+    END LOOP;
+END;
+$$;
+
+
+
+
+
+
+
