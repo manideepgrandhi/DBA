@@ -1,4 +1,15 @@
 
+CALL setup_fdw_read_role(
+    'asset_fdw_read_role',
+    'asset_type_server_1',
+    'public',
+    ARRAY['end_user1', 'end_user2', 'end_user3'],
+    'asset_type_user',
+    '<REMOTE_PASSWORD>'
+);
+
+
+
 CREATE OR REPLACE PROCEDURE setup_fdw_read_role(
     p_role_name TEXT,
     p_server_name TEXT,
