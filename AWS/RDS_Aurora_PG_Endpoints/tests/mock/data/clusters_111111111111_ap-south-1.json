@@ -1,0 +1,31 @@
+{
+ "DBClusters": [
+  {
+   "DBClusterIdentifier": "prod-orders-aps1",
+   "DBClusterArn": "arn:aws:rds:ap-south-1:111111111111:cluster:prod-orders-aps1",
+   "Engine": "aurora-postgresql",
+   "EngineVersion": "15.10",
+   "Status": "available",
+   "Endpoint": "prod-orders-aps1.cluster-c7xyzdemo123.ap-south-1.rds.amazonaws.com",
+   "ReaderEndpoint": "prod-orders-aps1.cluster-ro-c7xyzdemo123.ap-south-1.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "ord-1",
+     "IsClusterWriter": true
+    },
+    {
+     "DBInstanceIdentifier": "ord-2",
+     "IsClusterWriter": false
+    },
+    {
+     "DBInstanceIdentifier": "ord-3",
+     "IsClusterWriter": false
+    },
+    {
+     "DBInstanceIdentifier": "ord-4",
+     "IsClusterWriter": false
+    }
+   ]
+  }
+ ]
+}

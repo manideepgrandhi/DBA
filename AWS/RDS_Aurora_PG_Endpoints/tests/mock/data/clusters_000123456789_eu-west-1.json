@@ -1,0 +1,19 @@
+{
+ "DBClusters": [
+  {
+   "DBClusterIdentifier": "prod-crm-euw1",
+   "DBClusterArn": "arn:aws:rds:eu-west-1:000123456789:cluster:prod-crm-euw1",
+   "Engine": "aurora-postgresql",
+   "EngineVersion": "16.6",
+   "Status": "available",
+   "Endpoint": "prod-crm-euw1.cluster-c7xyzdemo123.eu-west-1.rds.amazonaws.com",
+   "ReaderEndpoint": "prod-crm-euw1.cluster-ro-c7xyzdemo123.eu-west-1.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "prod-crm-euw1-1",
+     "IsClusterWriter": false
+    }
+   ]
+  }
+ ]
+}
