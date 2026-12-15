@@ -1,0 +1,41 @@
+{
+ "GlobalClusters": [
+  {
+   "GlobalClusterIdentifier": "prod-pay-global",
+   "Engine": "aurora-postgresql",
+   "GlobalClusterMembers": [
+    {
+     "DBClusterArn": "arn:aws:rds:us-east-1:111111111111:cluster:prod-pay-use1",
+     "IsWriter": true,
+     "Readers": []
+    },
+    {
+     "DBClusterArn": "arn:aws:rds:us-west-2:222222222222:cluster:prod-pay-usw2",
+     "IsWriter": false,
+     "Readers": []
+    }
+   ]
+  },
+  {
+   "GlobalClusterIdentifier": "prod-crm-global",
+   "Engine": "aurora-postgresql",
+   "GlobalClusterMembers": [
+    {
+     "DBClusterArn": "arn:aws:rds:us-east-1:111111111111:cluster:prod-crm-use1",
+     "IsWriter": true,
+     "Readers": []
+    },
+    {
+     "DBClusterArn": "arn:aws:rds:eu-west-1:000123456789:cluster:prod-crm-euw1",
+     "IsWriter": false,
+     "Readers": []
+    },
+    {
+     "DBClusterArn": "arn:aws:rds:us-west-2:222222222222:cluster:prod-crm-usw2",
+     "IsWriter": false,
+     "Readers": []
+    }
+   ]
+  }
+ ]
+}

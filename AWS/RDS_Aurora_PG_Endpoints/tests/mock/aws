@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Mock AWS CLI for tests: serves fixture JSON from tests/mock/data. Read-only calls only.
+# Honours --profile and --region. Set MOCK_CRLF=1 to emit CRLF line ends like Windows aws.exe.
+D="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)/data"
+prof=""; reg=""; args=()
+while (( $# )); do
+    case "$1" in
+        --profile) prof="$2"; shift 2 ;;
+        --region) reg="$2"; shift 2 ;;
+        --output|--query|--cli-connect-timeout|--cli-read-timeout) shift 2 ;;
+        *) args+=("$1"); shift ;;
+    esac
+done
+out() { if [[ "${MOCK_CRLF:-0}" == 1 ]]; then sed 's/$/\r/' "$1"; else cat "$1"; fi; }
+prof="${prof:-${AWS_PROFILE:-}}"
+acct="$(jq -r --arg p "$prof" '.profiles[$p] // empty' "$D/meta.json")"
+[[ -n "$reg" ]] || reg="us-east-1"
+case "${args[0]} ${args[1]}" in
+  "sts get-caller-identity")
+     [[ -n "$acct" ]] || { echo "Unable to locate credentials for profile $prof" >&2; exit 255; }
+     printf '{"UserId":"AIDADEMO","Account":"%s","Arn":"arn:aws:iam::%s:role/demo"}\n' "$acct" "$acct" ;;
+  "iam list-account-aliases")
+     al="$(jq -r --arg a "$acct" '.aliases[$a] // ""' "$D/meta.json")"
+     if [[ -n "$al" ]]; then printf '{"AccountAliases":["%s"]}\n' "$al"; else echo '{"AccountAliases":[]}'; fi ;;
+  "ec2 describe-regions") jq -c '.regions' "$D/meta.json" ;;
+  "rds describe-global-clusters")
+     f="$D/globals_$acct.json"; [[ -f "$f" ]] && out "$f" || echo '{"GlobalClusters":[]}' ;;
+  "rds describe-db-clusters")
+     f="$D/clusters_${acct}_$reg.json"
+     cid=""
+     for (( i=0; i<${#args[@]}; i++ )); do [[ "${args[$i]}" == --db-cluster-identifier ]] && cid="${args[$((i+1))]}"; done
+     if [[ -n "$cid" ]]; then
+         if [[ -f "$f" ]] && jq -e --arg c "$cid" '.DBClusters[] | select(.DBClusterIdentifier == $c)' "$f" >/dev/null; then
+             jq --arg c "$cid" '{DBClusters: [.DBClusters[] | select(.DBClusterIdentifier == $c)]}' "$f" | { [[ "${MOCK_CRLF:-0}" == 1 ]] && sed 's/$/\r/' || cat; }
+         else
+             echo "An error occurred (DBClusterNotFoundFault) when calling the DescribeDBClusters operation: DBCluster $cid not found." >&2; exit 254
+         fi
+     else
+         [[ -f "$f" ]] && out "$f" || echo '{"DBClusters":[]}'
+     fi ;;
+  "configure get") echo "us-east-1" ;;
+  *) echo "mock aws: unexpected call: ${args[*]}" >&2; exit 2 ;;
+esac

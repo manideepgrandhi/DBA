@@ -1,0 +1,38 @@
+{
+ "DBClusters": [
+  {
+   "DBClusterIdentifier": "qa-single-node",
+   "DBClusterArn": "arn:aws:rds:us-east-1:333333333333:cluster:qa-single-node",
+   "Engine": "aurora-postgresql",
+   "EngineVersion": "16.6",
+   "Status": "available",
+   "Endpoint": "qa-single-node.cluster-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "ReaderEndpoint": "qa-single-node.cluster-ro-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "qa-1",
+     "IsClusterWriter": true
+    }
+   ]
+  },
+  {
+   "DBClusterIdentifier": "qa-billing-use1",
+   "DBClusterArn": "arn:aws:rds:us-east-1:333333333333:cluster:qa-billing-use1",
+   "Engine": "aurora-postgresql",
+   "EngineVersion": "16.6",
+   "Status": "available",
+   "Endpoint": "qa-billing-use1.cluster-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "ReaderEndpoint": "qa-billing-use1.cluster-ro-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "qb-1",
+     "IsClusterWriter": false
+    },
+    {
+     "DBInstanceIdentifier": "qb-2",
+     "IsClusterWriter": false
+    }
+   ]
+  }
+ ]
+}

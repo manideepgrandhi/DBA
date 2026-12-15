@@ -1,0 +1,38 @@
+{
+ "DBClusters": [
+  {
+   "DBClusterIdentifier": "prod-pay-usw2",
+   "DBClusterArn": "arn:aws:rds:us-west-2:222222222222:cluster:prod-pay-usw2",
+   "Engine": "aurora-postgresql",
+   "EngineVersion": "16.4",
+   "Status": "available",
+   "Endpoint": "prod-pay-usw2.cluster-c7xyzdemo123.us-west-2.rds.amazonaws.com",
+   "ReaderEndpoint": "prod-pay-usw2.cluster-ro-c7xyzdemo123.us-west-2.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "pay-usw2-1",
+     "IsClusterWriter": false
+    },
+    {
+     "DBInstanceIdentifier": "pay-usw2-2",
+     "IsClusterWriter": false
+    }
+   ]
+  },
+  {
+   "DBClusterIdentifier": "prod-crm-usw2",
+   "DBClusterArn": "arn:aws:rds:us-west-2:222222222222:cluster:prod-crm-usw2",
+   "Engine": "aurora-postgresql",
+   "EngineVersion": "16.6",
+   "Status": "available",
+   "Endpoint": "prod-crm-usw2.cluster-c7xyzdemo123.us-west-2.rds.amazonaws.com",
+   "ReaderEndpoint": "prod-crm-usw2.cluster-ro-c7xyzdemo123.us-west-2.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "crm-usw2-1",
+     "IsClusterWriter": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "DBClusters": [
+  {
+   "DBClusterIdentifier": "dev-app-cluster",
+   "DBClusterArn": "arn:aws:rds:ap-south-1:000123456789:cluster:dev-app-cluster",
+   "Engine": "aurora-postgresql",
+   "EngineVersion": "16.6",
+   "Status": "available",
+   "Endpoint": "dev-app-cluster.cluster-c7xyzdemo123.ap-south-1.rds.amazonaws.com",
+   "ReaderEndpoint": "dev-app-cluster.cluster-ro-c7xyzdemo123.ap-south-1.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "dev-app-1",
+     "IsClusterWriter": true
+    },
+    {
+     "DBInstanceIdentifier": "dev-app-2",
+     "IsClusterWriter": false
+    }
+   ]
+  }
+ ]
+}

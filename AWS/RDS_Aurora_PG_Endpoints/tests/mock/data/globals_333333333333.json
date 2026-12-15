@@ -1,0 +1,20 @@
+{
+ "GlobalClusters": [
+  {
+   "GlobalClusterIdentifier": "qa-billing-global",
+   "Engine": "aurora-postgresql",
+   "GlobalClusterMembers": [
+    {
+     "DBClusterArn": "arn:aws:rds:eu-central-1:444444444444:cluster:bill-euc1",
+     "IsWriter": true,
+     "Readers": []
+    },
+    {
+     "DBClusterArn": "arn:aws:rds:us-east-1:333333333333:cluster:qa-billing-use1",
+     "IsWriter": false,
+     "Readers": []
+    }
+   ]
+  }
+ ]
+}

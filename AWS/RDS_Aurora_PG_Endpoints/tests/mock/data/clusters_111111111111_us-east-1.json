@@ -1,0 +1,76 @@
+{
+ "DBClusters": [
+  {
+   "DBClusterIdentifier": "prod-pay-use1",
+   "DBClusterArn": "arn:aws:rds:us-east-1:111111111111:cluster:prod-pay-use1",
+   "Engine": "aurora-postgresql",
+   "EngineVersion": "16.4",
+   "Status": "available",
+   "Endpoint": "prod-pay-use1.cluster-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "ReaderEndpoint": "prod-pay-use1.cluster-ro-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "pay-1",
+     "IsClusterWriter": true
+    },
+    {
+     "DBInstanceIdentifier": "pay-2",
+     "IsClusterWriter": false
+    },
+    {
+     "DBInstanceIdentifier": "pay-3",
+     "IsClusterWriter": false
+    }
+   ]
+  },
+  {
+   "DBClusterIdentifier": "prod-crm-use1",
+   "DBClusterArn": "arn:aws:rds:us-east-1:111111111111:cluster:prod-crm-use1",
+   "Engine": "aurora-postgresql",
+   "EngineVersion": "16.6",
+   "Status": "available",
+   "Endpoint": "prod-crm-use1.cluster-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "ReaderEndpoint": "prod-crm-use1.cluster-ro-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "crm-1",
+     "IsClusterWriter": true
+    },
+    {
+     "DBInstanceIdentifier": "crm-2",
+     "IsClusterWriter": false
+    }
+   ]
+  },
+  {
+   "DBClusterIdentifier": "prod-mysql-use1",
+   "DBClusterArn": "arn:aws:rds:us-east-1:111111111111:cluster:prod-mysql-use1",
+   "Engine": "aurora-mysql",
+   "EngineVersion": "16.6",
+   "Status": "available",
+   "Endpoint": "prod-mysql-use1.cluster-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "ReaderEndpoint": "prod-mysql-use1.cluster-ro-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "my-1",
+     "IsClusterWriter": true
+    }
+   ]
+  },
+  {
+   "DBClusterIdentifier": "legacy-pg-use1",
+   "DBClusterArn": "arn:aws:rds:us-east-1:111111111111:cluster:legacy-pg-use1",
+   "Engine": "postgres",
+   "EngineVersion": "16.6",
+   "Status": "available",
+   "Endpoint": "legacy-pg-use1.cluster-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "ReaderEndpoint": "legacy-pg-use1.cluster-ro-c7xyzdemo123.us-east-1.rds.amazonaws.com",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "lg-1",
+     "IsClusterWriter": true
+    }
+   ]
+  }
+ ]
+}
