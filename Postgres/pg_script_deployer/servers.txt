@@ -1,0 +1,6 @@
+# servers.txt - one server per line. Replace these placeholders.
+# Formats: host | host:5434 | host,5434,appdb,app_user | host appdb
+# Tag with group=prod or group=prod+critical, select with --group.
+aurora-cluster-1.example.com group=prod
+aurora-cluster-2.example.com:5434 group=prod
+aurora-reporting.example.com,5432,appdb,app_user group=reporting
