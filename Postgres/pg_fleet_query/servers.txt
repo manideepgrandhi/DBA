@@ -1,0 +1,7 @@
+# One server per line. Replace these fake examples with your servers.
+# Formats: host | host:port | host,port,database,user | host database
+# No port = auto-try 5432 then 5434 (see pg_fleet_query.conf).
+# NEVER put passwords in this file; use ~/.pgpass or PGPASSWORD.
+example-db1.cluster-xxxx.ap-south-1.rds.amazonaws.com
+example-db2.cluster-xxxx.ap-south-1.rds.amazonaws.com:5434
+example-db3.cluster-xxxx.ap-south-1.rds.amazonaws.com,5432,appdb,app_user,group=prod+critical

@@ -1,0 +1,4 @@
+results_*.csv
+*.errors.csv
+*.log
+logs/
